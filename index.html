@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Sammy 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', 'Georgia', serif;
+    background: linear-gradient(145deg, #1a0a2e 0%, #2d1b4e 40%, #1a0a2e 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    color: #f5e6f0;
+}
+
+.pantalla-inicio {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #12061f 0%, #1e0a2f 50%, #0d0418 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.pantalla-inicio.oculto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.pantalla-inicio h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, #f5e6f0 0%, #d4a5c9 50%, #f5e6f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s ease-in-out infinite;
+    text-shadow: none;
+}
+
+@keyframes shimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.15); }
+}
+
+.pantalla-inicio p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: #c9b8d4;
+    margin-bottom: 45px;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+.btn-sorpresa {
+    padding: 18px 55px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #9b5de5 0%, #c77dff 50%, #9b5de5 100%);
+    background-size: 200% 200%;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(155, 93, 229, 0.35);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-transform: uppercase;
+}
+
+.btn-sorpresa:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(155, 93, 229, 0.5);
+    background-position: 100% 100%;
+}
+
+.contenido-principal {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.contenido-principal.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.contenedor {
+    position: relative;
+    z-index: 10;
+    padding: 40px;
+    max-width: 800px;
+    text-align: center;
+}
+
+h1.titulo-sammy {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 40px rgba(212, 165, 201, 0.4);
+    animation: gentlePulse 3s ease-in-out infinite;
+    background: linear-gradient(135deg, #f5e6f0 0%, #e8d0e8 50%, #d4a5c9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes gentlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: #e8c8d8;
+    margin-bottom: 35px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-shadow: 0 0 25px rgba(232, 200, 216, 0.3);
+}
+
+p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 2;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards;
+    color: #e0d0e0;
+    letter-spacing: 0.5px;
+}
+
+p:nth-child(3) { animation-delay: 0.6s; }
+p:nth-child(4) { animation-delay: 1.2s; }
+
+@keyframes fadeUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.estrella {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow: 
+        0 0 4px 1px rgba(255, 255, 255, 0.9),
+        0 0 8px 2px rgba(199, 125, 255, 0.5);
+    animation: galaxyMove 25s linear infinite;
+}
+
+.estrella:nth-child(3n) {
+    animation-duration: 30s;
+    width: 2px;
+    height: 2px;
+    background: #e8d0e8;
+}
+
+.estrella:nth-child(3n+1) {
+    animation-duration: 20s;
+    width: 4px;
+    height: 4px;
+}
+
+.estrella:nth-child(3n+2) {
+    animation-duration: 35s;
+    width: 2px;
+    height: 2px;
+    background: #d4a5c9;
+}
+
+@keyframes galaxyMove {
+    0% { 
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    95% {
+        opacity: 1;
+    }
+    100% { 
+        transform: translateY(-100vh) translateX(30px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.aurora {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 30% 70%, rgba(155, 93, 229, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 30%, rgba(199, 125, 255, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(212, 165, 201, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auroraDrift 20s ease-in-out infinite;
+}
+
+@keyframes auroraDrift {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+    50% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+}
+
+.btn-mensaje {
+    margin-top: 35px;
+    padding: 14px 45px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    border: 1px solid rgba(212, 165, 201, 0.35);
+    border-radius: 35px;
+    background: rgba(155, 93, 229, 0.1);
+    backdrop-filter: blur(10px);
+    color: #f5e6f0;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards;
+    text-transform: uppercase;
+}
+
+.btn-mensaje:hover {
+    background: rgba(199, 125, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 35px rgba(155, 93, 229, 0.35);
+    border-color: rgba(212, 165, 201, 0.6);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 4, 24, 0.92);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+.modal-overlay.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-contenido {
+    background: linear-gradient(145deg, #1a0a2e 0%, #251341 100%);
+    border: 1px solid rgba(212, 165, 201, 0.25);
+    border-radius: 25px;
+    padding: 55px 45px;
+    max-width: 520px;
+    width: 90%;
+    position: relative;
+    box-shadow: 
+        0 30px 60px rgba(0,0,0,0.5),
+        0 0 50px rgba(155, 93, 229, 0.15);
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.modal-overlay.activo .modal-contenido {
+    transform: scale(1) translateY(0);
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(212, 165, 201, 0.12);
+    color: #d4a5c9;
+    font-size: 1.6rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.modal-cerrar:hover {
+    background: rgba(212, 165, 201, 0.3);
+    transform: rotate(90deg);
+    color: #fff;
+}
+
+.modal-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #f5e6f0 0%, #d4a5c9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.modal-texto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 2;
+    color: #d4c4dc;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+.modal-corazon {
+    font-size: 3.5rem;
+    text-align: center;
+    animation: heartbeat 1.8s ease-in-out infinite;
+    display: block;
+    margin-top: 30px;
+    text-shadow: 0 0 25px rgba(212, 165, 201, 0.6);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.1); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+}
+
+@media (max-width: 768px) {
+    h1.titulo-sammy { 
+        font-size: 2.8rem; 
+        letter-spacing: 2px;
+    }
+    h2 { 
+        font-size: 1.3rem; 
+        letter-spacing: 4px;
+    }
+    p { 
+        font-size: 1.2rem;
+        line-height: 1.9;
+    }
+    .estrella { font-size: 14px; }
+    .pantalla-inicio h1 { font-size: 2.2rem; }
+    .modal-contenido { padding: 40px 30px; }
+}
+</style>
+</head>
+<body>
+
+<div class="pantalla-inicio" id="pantallaInicio">
+    <h1>✨ Un día especial ✨</h1>
+    <p>Toca el botón cuando estés lista...</p>
+    <button class="btn-sorpresa" onclick="iniciarSorpresa()">
+        💜
+    </button>
+</div>
+
+<div class="contenido-principal" id="contenidoPrincipal">
+    <div class="aurora"></div>
+    
+    <div class="contenedor">
+        <h1 class="titulo-sammy">💜 Sammy 💜</h1>
+        <h2>Feliz Día de la Mujer</h2>
+        
+        <p>
+            Hoy quiero recordarte lo increíble que eres.
+            No solo por ser una mujer fuerte, inteligente y hermosa,
+            sino porque haces que mi vida sea más especial cada día.
+        </p>
+        
+        <p>
+            Aunque estemos lejos, mi corazón siempre está contigo.  
+            Eres una mujer única y admiro todo lo que eres. 🌸
+        </p>
+        
+        <button class="btn-mensaje" onclick="abrirModal()">💌</button>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="cerrarModalFuera(event)">
+    <div class="modal-contenido" onclick="event.stopPropagation()">
+        <button class="modal-cerrar" onclick="cerrarModal()">×</button>
+        
+        <h3 class="modal-titulo">Para Mi Sammy 💜</h3>
+        
+        <p class="modal-texto">
+            Sammy, gracias por existir. Eres la razón por la que sonrío cada día.
+            Tu fuerza, tu dulzura y tu amor hacen de mi mundo un lugar mejor.
+            <br><br>
+            Feliz Día de la Mujer<br>
+            <strong style="color: #e0c3fc;">Te amo con todo mi corazón</strong>
+        </p>
+        
+        <span class="modal-corazon">💜</span>
+    </div>
+</div>
+
+<audio id="musica" loop>
+<source src="https://raw.githubusercontent.com/fabidz13/Canciones/main/Serendipity.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let musicaIniciada = false;
+
+function iniciarSorpresa() {
+    if (musicaIniciada) return;
+    musicaIniciada = true;
+    
+    const musica = document.getElementById('musica');
+    musica.currentTime = 40; 
+    musica.volume = 0.4;
+    musica.play().catch(() => {});
+
+    let volumen = 0;
+    const fade = setInterval(() => {
+        if(volumen < 0.35){
+            volumen += 0.01;
+            musica.volume = volumen;
+        } else {
+            clearInterval(fade);
+        }
+    },200);
+    
+    document.getElementById('pantallaInicio').classList.add('oculto');
+    
+    setTimeout(() => {
+        document.getElementById('contenidoPrincipal').classList.add('visible');
+        crearEstrellas();
+    }, 500);
+}
+
+function crearEstrellas() {
+    for(let i = 0; i < 80; i++) {
+        const estrella = document.createElement("div");
+        estrella.className = "estrella";
+        estrella.style.left = Math.random() * 100 + "vw";
+        estrella.style.top = Math.random() * 100 + "vh";
+        estrella.style.animationDelay = -(Math.random() * 25) + "s";
+        document.body.appendChild(estrella);
+    }
+}
+
+function abrirModal() {
+    document.getElementById('modalOverlay').classList.add('activo');
+}
+
+function cerrarModal() {
+    document.getElementById('modalOverlay').classList.remove('activo');
+}
+
+function cerrarModalFuera(e) {
+    if(e.target === e.currentTarget) cerrarModal();
+}
+
+document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') cerrarModal();
+});
+</script>
+
+</body>
+</html>
